@@ -85,7 +85,7 @@ function Section({ id, className = "", children }) {
 
 // ─── Project Showcases ─────────────────────────────────────────────────────────
 const NovaGatewayDemo = () => (
-  <div className="h-full w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#1c120a] font-mono text-xs flex flex-col">
+  <div className="h-full w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#2b2e45] shadow-[var(--neu-raised)] font-mono text-xs flex flex-col">
     <div className="flex items-center gap-2 border-b border-white/10 bg-black/30 px-4 py-3">
       <div className="flex gap-1.5">
         <div className="h-2.5 w-2.5 rounded-full bg-[#ff5f56]" />
@@ -131,7 +131,7 @@ const NovaGatewayDemo = () => (
         <motion.div
           animate={{ x: ["0%", "100%"] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-[var(--gold)] shadow-[0_0_6px_rgba(200,133,58,0.8)]"
+          className="absolute top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-[var(--gold)] shadow-[0_0_6px_rgba(143,164,255,0.8)]"
         />
       </div>
       <div className="flex items-center gap-2">
@@ -154,13 +154,13 @@ const NovaGatewayDemo = () => (
 );
 
 const EvidenceAIDemo = () => (
-  <div className="h-full w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-white flex flex-col">
+  <div className="h-full w-full rounded-2xl overflow-hidden neu-raised flex flex-col">
     <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--cream)] px-4 py-3">
       <div className="flex items-center gap-2">
         <Zap size={14} className="text-[var(--caramel)]" />
         <span className="text-xs font-semibold text-[var(--espresso)]">EvidenceAI — RAG Interface</span>
       </div>
-      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--caramel)]/10 text-[var(--caramel)] border border-[var(--caramel)]/20">
+      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full neu-inset text-[var(--caramel)]">
         0% Hallucination
       </span>
     </div>
@@ -170,7 +170,7 @@ const EvidenceAIDemo = () => (
         What's our hardware procurement policy?
       </div>
 
-      <div className="self-start max-w-[90%] rounded-2xl rounded-tl-sm bg-white border border-[var(--border)] p-3.5 text-xs text-[var(--espresso)] shadow-sm leading-relaxed">
+      <div className="self-start max-w-[90%] rounded-2xl rounded-tl-sm neu-raised-sm p-3.5 text-xs text-[var(--espresso)] leading-relaxed">
         Employees are entitled to a{" "}
         <strong className="font-semibold">$500 annual stipend</strong> for approved home office ergonomics, reimbursable upon invoice submission
         <sup className="text-[var(--caramel)] font-bold cursor-pointer ml-0.5">[1]</sup>.
@@ -189,13 +189,13 @@ const EvidenceAIDemo = () => (
 );
 
 const InvoiceDemo = () => (
-  <div className="h-full w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-white flex flex-col">
+  <div className="h-full w-full rounded-2xl overflow-hidden neu-raised flex flex-col">
     <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--cream)] px-4 py-3">
       <div className="flex items-center gap-2">
         <Activity size={14} className="text-emerald-500" />
         <span className="text-xs font-semibold text-[var(--espresso)]">Financial Ledger Engine</span>
       </div>
-      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full neu-inset text-emerald-700">
         Live DB
       </span>
     </div>
@@ -205,7 +205,7 @@ const InvoiceDemo = () => (
         { label: "Gross Invoiced", value: "$45,231", change: "+12.5%", up: true },
         { label: "Pending", value: "12 Inv.", change: "$4,300 due", up: null },
       ].map((item) => (
-        <div key={item.label} className="rounded-xl border border-[var(--border)] bg-[var(--cream)]/50 p-3">
+        <div key={item.label} className="rounded-xl neu-inset p-3">
           <div className="text-[10px] font-mono text-[var(--muted)] uppercase tracking-wider">{item.label}</div>
           <div className="text-lg font-bold text-[var(--espresso)] mt-1">{item.value}</div>
           <div className={`text-[10px] mt-1 font-medium ${item.up === true ? "text-emerald-600" : "text-[var(--caramel)]"}`}>
@@ -214,7 +214,7 @@ const InvoiceDemo = () => (
         </div>
       ))}
 
-      <div className="col-span-2 rounded-xl border border-[var(--border)] bg-[var(--cream)]/50 p-3">
+      <div className="col-span-2 rounded-xl neu-inset p-3">
         <div className="text-[10px] font-mono text-[var(--muted)] uppercase tracking-wider mb-2">Cash Velocity</div>
         <div className="flex items-end gap-1.5 h-10">
           {[25, 40, 30, 55, 38, 65, 80, 50, 88, 60, 75].map((h, i) => (
@@ -234,7 +234,7 @@ const InvoiceDemo = () => (
 );
 
 const AutomationDemo = () => (
-  <div className="h-full w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#0f0a05] font-mono text-xs flex flex-col">
+  <div className="h-full w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#262940] shadow-[var(--neu-raised)] font-mono text-xs flex flex-col">
     <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
       <div className="flex gap-1.5">
         <div className="h-2.5 w-2.5 rounded-full bg-white/20" />
@@ -410,14 +410,14 @@ export default function Home() {
         <div
           className="absolute inset-0 opacity-30"
           style={{
-            backgroundImage: `radial-gradient(circle, rgba(180,140,100,0.25) 1px, transparent 1px)`,
+            backgroundImage: `radial-gradient(circle, rgba(184,185,190,0.35) 1px, transparent 1px)`,
             backgroundSize: "28px 28px",
           }}
         />
         {/* Color blobs */}
-        <div className="absolute -top-40 -left-40 h-[600px] w-[600px] rounded-full bg-[var(--caramel)]/8 blur-[120px]" />
-        <div className="absolute top-1/3 -right-32 h-[500px] w-[500px] rounded-full bg-orange-200/15 blur-[120px]" />
-        <div className="absolute bottom-0 left-1/3 h-[400px] w-[500px] rounded-full bg-amber-100/20 blur-[100px]" />
+        <div className="absolute -top-40 -left-40 h-[600px] w-[600px] rounded-full bg-white/40 blur-[120px]" />
+        <div className="absolute top-1/3 -right-32 h-[500px] w-[500px] rounded-full bg-[#d1d9e6]/30 blur-[120px]" />
+        <div className="absolute bottom-0 left-1/3 h-[400px] w-[500px] rounded-full bg-white/30 blur-[100px]" />
       </div>
 
       <Navbar onOpenEmailModal={() => setIsEmailModalOpen(true)} />
@@ -442,14 +442,14 @@ export default function Home() {
             >
               {/* Status badge */}
               <div className="mb-6 flex items-center gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[var(--border)] px-4 py-1.5 text-xs font-medium text-[var(--mocha)] shadow-sm">
+                <span className="inline-flex items-center gap-2 rounded-full neu-inset px-4 py-1.5 text-xs font-semibold text-[var(--mocha)]">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                   </span>
                   Major - COMPUTER SCIENCE
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium text-[var(--mocha)] shadow-sm">
+                <span className="inline-flex items-center gap-1.5 rounded-full neu-inset px-3.5 py-1.5 text-xs font-semibold text-[var(--mocha)]">
                   <Coffee size={12} className="text-[var(--caramel)]" />
                   Minor - ADAPTIVE AI
                 </span>
@@ -458,7 +458,7 @@ export default function Home() {
               {/* Name & headline */}
               <h1
                 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.02] text-[var(--ink)]"
-                style={{ fontFamily: "'Inter', sans-serif" }}
+                style={{ fontFamily: "'Nunito Sans', sans-serif" }}
               >
                 Nigam
                 <br />
@@ -481,7 +481,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="mt-7 max-w-md rounded-2xl bg-white border border-[var(--border)] shadow-sm overflow-hidden"
+                className="mt-7 max-w-md rounded-2xl neu-raised overflow-hidden"
               >
                 <div className="flex items-center gap-2 border-b border-[var(--border)] bg-[var(--cream)] px-4 py-2.5">
                   <div className="flex gap-1.5">
@@ -514,14 +514,14 @@ export default function Home() {
               >
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[var(--espresso)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-[var(--mocha)] hover:shadow-[0_4px_20px_rgba(60,30,10,0.2)] hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-xl neu-btn neu-btn-primary px-6 py-3 text-sm font-bold"
                 >
                   View My Work
                   <ArrowRight size={15} />
                 </a>
                 <button
                   onClick={() => setIsEmailModalOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-white px-6 py-3 text-sm font-semibold text-[var(--espresso)] shadow-sm transition-all duration-300 hover:border-[var(--caramel)]/40 hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl neu-btn px-6 py-3 text-sm font-bold cursor-pointer"
                 >
                   <Mail size={14} />
                   Get in Touch
@@ -538,7 +538,7 @@ export default function Home() {
                       target="_blank"
                       rel="noreferrer"
                       title={label}
-                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-white text-[var(--muted)] shadow-sm transition-all duration-200 hover:text-[var(--espresso)] hover:border-[var(--caramel)]/30 hover:-translate-y-0.5"
+                      className="flex h-10 w-10 items-center justify-center rounded-full neu-btn text-[var(--muted)] hover:text-[var(--caramel)]"
                     >
                       <Icon size={16} />
                     </a>
@@ -555,8 +555,8 @@ export default function Home() {
               className="relative flex items-center justify-center lg:justify-end"
             >
               {/* Multi-layer ambient glow */}
-              <div className="absolute h-96 w-96 rounded-full bg-[var(--caramel)]/10 blur-3xl -z-10 pointer-events-none" />
-              <div className="absolute h-64 w-64 rounded-full bg-amber-300/8 blur-2xl -z-10 pointer-events-none" />
+              <div className="absolute h-96 w-96 rounded-full bg-white/50 blur-3xl -z-10 pointer-events-none" />
+              <div className="absolute h-64 w-64 rounded-full bg-[#d1d9e6]/40 blur-2xl -z-10 pointer-events-none" />
 
               <div className="relative">
                 {/* Floating badge — top left */}
@@ -583,33 +583,33 @@ export default function Home() {
                 </motion.div> */}
 
                 {/* Decorative outer ring */}
-                <div className="absolute -inset-3 rounded-[2rem] border border-[var(--caramel)]/15 pointer-events-none" />
-                <div className="absolute -inset-6 rounded-[2.5rem] border border-[var(--latte)]/40 pointer-events-none" />
+                <div className="absolute -inset-3 rounded-full neu-raised pointer-events-none" />
+                <div className="absolute -inset-6 rounded-full neu-inset pointer-events-none" />
 
                 {/* Coffee image frame */}
                 <motion.div
                   whileHover={{ scale: 1.025, rotate: 1 }}
                   transition={{ duration: 0.5, ease: "easeOut" }}
-                  className="relative h-72 w-72 sm:h-80 sm:w-80 lg:h-[340px] lg:w-[340px] rounded-[1.75rem] overflow-hidden"
+                  className="relative h-72 w-72 sm:h-80 sm:w-80 lg:h-[340px] lg:w-[340px] rounded-full overflow-hidden"
                   style={{
                     boxShadow:
-                      "0 0 0 2px rgba(200,133,58,0.15), 0 0 0 6px rgba(200,133,58,0.06), 0 24px 64px rgba(60,30,10,0.14)",
+                      "inset 2px 2px 5px #b8b9be, 0 0 0 1px #d1d9e6",
                   }}
                 >
                   {/* Inner vignette overlay for depth */}
-                  <div className="absolute inset-0 z-10 pointer-events-none rounded-[1.75rem]"
+                  <div className="absolute inset-0 z-10 pointer-events-none rounded-full"
                     style={{
                       background:
-                        "radial-gradient(ellipse at center, transparent 55%, rgba(28,18,10,0.18) 100%)",
+                        "radial-gradient(ellipse at center, transparent 55%, rgba(49,52,75,0.15) 100%)",
                     }}
                   />
                   {/* Subtle warm tint overlay */}
-                  <div className="absolute inset-0 z-10 pointer-events-none rounded-[1.75rem] bg-[var(--caramel)]/5" />
+                  <div className="absolute inset-0 z-10 pointer-events-none rounded-full bg-[var(--caramel)]/5" />
 
                   <img
-                    src="/hero_image.jpg"
-                    alt="A perfectly crafted latte — Nigam's fuel"
-                    className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                    src="/hero_photo.png"
+                    alt="Portrait of Nigam Vaghani"
+                    className="h-full w-full object-cover object-center scale-110 transition-transform duration-700 hover:scale-[1.15]"
                   />
                 </motion.div>
 
@@ -661,34 +661,34 @@ export default function Home() {
                 icon: Server,
                 title: "Distributed Architecture",
                 body: "High-throughput reverse proxies, API gateways, rate limiting, and zero-downtime microservice communication.",
-                color: "bg-amber-50 text-[var(--caramel)] border-amber-200/60",
+                color: "text-[var(--caramel)]",
               },
               {
                 icon: Cpu,
                 title: "Applied AI & RAG",
                 body: "Strictly grounded LLM workflows, mathematical vector embeddings, and citation-backed knowledge pipelines.",
-                color: "bg-blue-50 text-blue-700 border-blue-200/60",
+                color: "text-[#0056B3]",
               },
               {
                 icon: Terminal,
                 title: "Developer Tooling",
                 body: "Automated exploratory testing frameworks, custom CLI tools, and resilient CI/CD pipelines.",
-                color: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
+                color: "text-[#18634B]",
               },
               {
                 icon: Layers,
                 title: "Full-Stack Interfaces",
                 body: "End-to-end type safety, modern responsive web applications, and frictionless user experiences.",
-                color: "bg-purple-50 text-purple-700 border-purple-200/60",
+                color: "text-[#6f42c1]",
               },
             ].map((cap) => {
               const Icon = cap.icon;
               return (
                 <div
                   key={cap.title}
-                  className="card-glow rounded-2xl bg-white border border-[var(--border)] p-5 sm:p-6"
+                  className="card-glow rounded-2xl neu-raised p-5 sm:p-6"
                 >
-                  <div className={`inline-flex rounded-xl border p-2.5 mb-4 ${cap.color}`}>
+                  <div className={`inline-flex rounded-full neu-inset p-3 mb-4 ${cap.color}`}>
                     <Icon size={18} />
                   </div>
                   <h3 className="text-sm font-bold text-[var(--espresso)] mb-2">{cap.title}</h3>
@@ -722,14 +722,14 @@ export default function Home() {
               </div>
 
               {/* Tab selector */}
-              <div className="flex flex-wrap gap-2 bg-[var(--cream-dark)] p-1.5 rounded-2xl border border-[var(--border)]">
+              <div className="flex flex-wrap gap-2 neu-inset p-1.5 rounded-2xl">
                 {PROJECTS.map((p, idx) => (
                   <button
                     key={p.id}
                     onClick={() => setActiveProject(idx)}
                     className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer ${activeProject === idx
-                      ? "bg-white text-[var(--espresso)] shadow-sm border border-[var(--border)]"
-                      : "text-[var(--muted)] hover:text-[var(--espresso)]"
+                      ? "neu-raised-sm text-[var(--caramel)]"
+                      : "border border-transparent text-[var(--muted)] hover:text-[var(--espresso)]"
                       }`}
                   >
                     {String(idx + 1).padStart(2, "0")} {p.title}
@@ -739,7 +739,7 @@ export default function Home() {
             </div>
 
             {/* Project Stage */}
-            <div className="rounded-3xl bg-white border border-[var(--border)] shadow-[0_8px_40px_rgba(60,30,10,0.05)] overflow-hidden">
+            <div className="rounded-3xl neu-raised overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={Project.id}
@@ -753,7 +753,7 @@ export default function Home() {
                   <div className="p-7 sm:p-10 space-y-5 border-b lg:border-b-0 lg:border-r border-[var(--border)]">
                     <div className="flex items-center gap-2.5">
                       <span
-                        className="text-[10px] font-bold uppercase tracking-widest text-[var(--caramel)] bg-[var(--caramel)]/10 px-2.5 py-1 rounded-lg border border-[var(--caramel)]/20"
+                        className="text-[10px] font-bold uppercase tracking-widest text-[var(--caramel)] neu-inset px-2.5 py-1 rounded-lg"
                         style={{ fontFamily: "'JetBrains Mono', monospace" }}
                       >
                         {Project.tag}
@@ -777,7 +777,7 @@ export default function Home() {
                       {Project.metrics.map((m) => (
                         <div
                           key={m.label}
-                          className="rounded-xl bg-[var(--cream)] border border-[var(--border)] p-3 text-center"
+                          className="rounded-xl neu-inset p-3 text-center"
                         >
                           <div className="text-[9px] font-mono font-bold uppercase tracking-wider text-[var(--muted)]">
                             {m.label}
@@ -807,12 +807,12 @@ export default function Home() {
                           href={Project.repo}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 rounded-xl bg-[var(--espresso)] px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-[var(--mocha)] hover:-translate-y-0.5 shadow-sm"
+                          className="inline-flex items-center gap-2 rounded-xl neu-btn neu-btn-primary px-5 py-2.5 text-xs font-bold"
                         >
                           <Github size={14} /> Source Code
                         </a>
                       ) : (
-                        <span className="inline-flex items-center gap-2 rounded-xl bg-[var(--cream-dark)] px-5 py-2.5 text-xs font-medium text-[var(--muted)]">
+                        <span className="inline-flex items-center gap-2 rounded-xl neu-inset px-5 py-2.5 text-xs font-medium text-[var(--muted)]">
                           <Github size={14} /> Private
                         </span>
                       )}
@@ -821,7 +821,7 @@ export default function Home() {
                           href={Project.demo}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-white px-5 py-2.5 text-xs font-semibold text-[var(--espresso)] transition-all duration-200 hover:border-[var(--caramel)]/30 hover:-translate-y-0.5 shadow-sm"
+                          className="inline-flex items-center gap-1.5 rounded-xl neu-btn px-5 py-2.5 text-xs font-bold"
                         >
                           <ExternalLink size={13} /> Live Demo
                         </a>
@@ -867,11 +867,11 @@ export default function Home() {
                 return (
                   <div
                     key={group.label}
-                    className="card-glow rounded-2xl bg-white border border-[var(--border)] p-5 sm:p-6"
+                    className="card-glow rounded-2xl neu-raised p-5 sm:p-6"
                   >
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-3">
-                        <div className="flex items-center justify-center h-9 w-9 rounded-xl bg-[var(--cream-dark)] border border-[var(--border)] text-[var(--mocha)]">
+                        <div className="flex items-center justify-center h-9 w-9 rounded-full neu-raised-sm text-[var(--caramel)]">
                           <Icon size={16} />
                         </div>
                         <div>
@@ -884,7 +884,7 @@ export default function Home() {
                           </p>
                         </div>
                       </div>
-                      <span className="text-[11px] text-[var(--muted)] font-mono bg-[var(--cream)] px-2 py-0.5 rounded-md border border-[var(--border)]">
+                      <span className="text-[11px] text-[var(--muted)] font-mono neu-inset px-2 py-0.5 rounded-md">
                         {group.items.length} tools
                       </span>
                     </div>
@@ -908,15 +908,15 @@ export default function Home() {
         ═══════════════════════════════════════════════ */}
         <Section id="connect" className="border-t border-[var(--border)]">
           <div className="mx-auto max-w-4xl px-5 sm:px-8 py-20">
-            <div className="relative overflow-hidden rounded-3xl bg-[var(--espresso)] p-10 sm:p-16 text-center shadow-[0_20px_60px_rgba(60,30,10,0.2)]">
+            <div className="relative overflow-hidden rounded-3xl neu-raised p-10 sm:p-16 text-center">
               {/* Decorative elements */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[var(--caramel)]/10 blur-3xl" />
-                <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-amber-400/8 blur-3xl" />
+                <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-white/50 blur-3xl" />
+                <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-[#d1d9e6]/40 blur-3xl" />
                 <div
-                  className="absolute inset-0 opacity-[0.03]"
+                  className="absolute inset-0 opacity-[0.35]"
                   style={{
-                    backgroundImage: `radial-gradient(circle, white 1px, transparent 1px)`,
+                    backgroundImage: `radial-gradient(circle, rgba(184,185,190,0.6) 1px, transparent 1px)`,
                     backgroundSize: "24px 24px",
                   }}
                 />
@@ -924,19 +924,19 @@ export default function Home() {
 
               <div className="relative z-10">
                 <div className="flex justify-center mb-6">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-2 text-xs font-bold text-white/80 backdrop-blur-sm">
-                    <Coffee size={13} className="text-[var(--gold)]" />
+                  <span className="inline-flex items-center gap-2 rounded-full neu-inset px-4 py-2 text-xs font-bold text-[var(--mocha)]">
+                    <Coffee size={13} className="text-[var(--caramel)]" />
                     Let's Grab a Coffee
                   </span>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[var(--espresso)] leading-tight">
                   Let's build something
                   <br />
-                  <span className="text-[var(--gold)]">exceptional.</span>
+                  <span className="gradient-text">exceptional.</span>
                 </h2>
 
-                <p className="mx-auto mt-4 max-w-lg text-sm sm:text-base text-white/60 leading-relaxed">
+                <p className="mx-auto mt-4 max-w-lg text-sm sm:text-base text-[var(--muted)] leading-relaxed">
                   Whether you have a backend challenge, an AI integration need, or simply
                   want to talk distributed systems over a cup of coffee — I'm always available.
                 </p>
@@ -945,19 +945,19 @@ export default function Home() {
                 <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <button
                     onClick={() => setIsEmailModalOpen(true)}
-                    className="group inline-flex items-center gap-2.5 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[var(--espresso)] shadow-sm transition-all duration-300 hover:bg-[var(--gold)] hover:text-[var(--espresso)] hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
+                    className="group inline-flex items-center gap-2.5 rounded-xl neu-btn neu-btn-primary px-6 py-3.5 text-sm font-bold cursor-pointer"
                   >
-                    <Mail size={16} className="text-[var(--caramel)] group-hover:text-[var(--espresso)]" />
+                    <Mail size={16} className="text-[var(--caramel)]" />
                     Send Email (hello@nigamvaghani.dev)
-                    <Sparkles size={14} className="text-[var(--gold)] group-hover:text-[var(--espresso)]" />
+                    <Sparkles size={14} className="text-[var(--caramel)]" />
                   </button>
                   <button
                     onClick={copyEmail}
                     title="Copy Email Address"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3.5 text-xs font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/20 cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl neu-btn px-4 py-3.5 text-xs font-bold cursor-pointer"
                   >
                     {copied ? (
-                      <span className="flex items-center gap-1 text-emerald-400 font-semibold">
+                      <span className="flex items-center gap-1 text-emerald-600 font-semibold">
                         <Check size={14} /> Copied!
                       </span>
                     ) : (
@@ -972,7 +972,7 @@ export default function Home() {
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
                   <button
                     onClick={() => setIsEmailModalOpen(true)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/8 px-4 py-2.5 text-xs font-semibold text-white/70 backdrop-blur-sm transition-all duration-200 hover:bg-white/15 hover:text-white hover:border-white/25 cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl neu-btn px-4 py-2.5 text-xs font-semibold text-[var(--mocha)] cursor-pointer"
                   >
                     <Mail size={13} /> Send Email
                   </button>
@@ -980,7 +980,7 @@ export default function Home() {
                     href="https://github.com/Nigam-Vaghani"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/8 px-4 py-2.5 text-xs font-semibold text-white/70 backdrop-blur-sm transition-all duration-200 hover:bg-white/15 hover:text-white hover:border-white/25"
+                    className="inline-flex items-center gap-2 rounded-xl neu-btn px-4 py-2.5 text-xs font-semibold text-[var(--mocha)]"
                   >
                     <Github size={13} /> @Nigam-Vaghani
                   </a>
@@ -988,7 +988,7 @@ export default function Home() {
                     href="https://www.linkedin.com/in/nigam-vaghani-4a5086260/"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/8 px-4 py-2.5 text-xs font-semibold text-white/70 backdrop-blur-sm transition-all duration-200 hover:bg-white/15 hover:text-white hover:border-white/25"
+                    className="inline-flex items-center gap-2 rounded-xl neu-btn px-4 py-2.5 text-xs font-semibold text-[var(--mocha)]"
                   >
                     <Linkedin size={13} /> LinkedIn
                   </a>
@@ -1001,7 +1001,7 @@ export default function Home() {
         {/* ═══════════════════════════════════════════════
             FOOTER
         ═══════════════════════════════════════════════ */}
-        <footer className="border-t border-[var(--border)] bg-white/40 py-8">
+        <footer className="border-t border-[var(--border)] bg-transparent py-8">
           <div className="mx-auto max-w-5xl px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted)]">
             <div className="flex items-center gap-2 font-medium text-[var(--mocha)]">
               <Coffee size={13} className="text-[var(--caramel)]" />

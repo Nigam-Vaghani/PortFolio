@@ -105,7 +105,7 @@ export default function EmailModal({ isOpen, onClose }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#1a120b]/65 backdrop-blur-md"
+            className="fixed inset-0 bg-[#31344b]/40 backdrop-blur-md"
           />
 
           {/* Modal Card matching cream, espresso, caramel design system */}
@@ -114,15 +114,12 @@ export default function EmailModal({ isOpen, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ type: "spring", damping: 26, stiffness: 320 }}
-            className="relative w-full max-w-xl rounded-2xl bg-[var(--cream)] border border-[var(--latte)] text-[var(--ink)] shadow-[0_20px_50px_rgba(60,30,10,0.25)] overflow-hidden my-auto z-10"
+            className="relative w-full max-w-xl rounded-2xl neu-raised text-[var(--ink)] overflow-hidden my-auto z-10"
           >
-            {/* Top Accent Gradient Bar */}
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[var(--caramel)] via-[var(--gold)] to-[var(--caramel)]" />
-
             {/* Header */}
             <div className="flex items-center justify-between p-5 sm:p-6 border-b border-[var(--border)] bg-[var(--cream-dark)]/60">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--espresso)] text-[var(--gold)] shadow-sm">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl neu-raised-sm text-[var(--caramel)]">
                   <Coffee size={18} />
                 </div>
                 <div>
@@ -137,7 +134,7 @@ export default function EmailModal({ isOpen, onClose }) {
 
               <button
                 onClick={onClose}
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted)] hover:text-[var(--espresso)] hover:bg-[var(--latte)]/50 transition-colors cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full neu-btn text-[var(--muted)] hover:text-[var(--espresso)] cursor-pointer"
                 aria-label="Close modal"
               >
                 <X size={18} />
@@ -148,7 +145,7 @@ export default function EmailModal({ isOpen, onClose }) {
             <div className="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
               {status === "success" ? (
                 <div className="py-8 text-center space-y-4">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 shadow-sm">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full neu-inset text-emerald-600">
                     <CheckCircle2 size={36} />
                   </div>
                   <h4 className="text-xl font-bold text-[var(--espresso)]">Message Sent Successfully!</h4>
@@ -159,7 +156,7 @@ export default function EmailModal({ isOpen, onClose }) {
                   <div className="pt-4">
                     <button
                       onClick={handleResetAndClose}
-                      className="px-6 py-2.5 rounded-xl bg-[var(--espresso)] hover:bg-[var(--mocha)] text-white font-semibold text-sm transition-all shadow-md cursor-pointer"
+                      className="px-6 py-2.5 rounded-xl neu-btn neu-btn-primary font-bold text-sm cursor-pointer"
                     >
                       Done & Close
                     </button>
@@ -190,7 +187,7 @@ export default function EmailModal({ isOpen, onClose }) {
                           value={formData.name}
                           onChange={handleChange}
                           placeholder="John Doe"
-                          className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-[var(--latte)] text-sm text-[var(--espresso)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--caramel)] focus:ring-1 focus:ring-[var(--caramel)] transition-all shadow-2xs"
+                          className="w-full pl-9 pr-3 py-2.5 rounded-xl neu-input text-sm text-[var(--espresso)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--caramel)] focus:ring-1 focus:ring-[var(--caramel)] transition-all"
                         />
                       </div>
                     </div>
@@ -209,7 +206,7 @@ export default function EmailModal({ isOpen, onClose }) {
                           value={formData.email}
                           onChange={handleChange}
                           placeholder="john@example.com"
-                          className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-[var(--latte)] text-sm text-[var(--espresso)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--caramel)] focus:ring-1 focus:ring-[var(--caramel)] transition-all shadow-2xs"
+                          className="w-full pl-9 pr-3 py-2.5 rounded-xl neu-input text-sm text-[var(--espresso)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--caramel)] focus:ring-1 focus:ring-[var(--caramel)] transition-all"
                         />
                       </div>
                     </div>
@@ -235,7 +232,7 @@ export default function EmailModal({ isOpen, onClose }) {
                             value={formData.linkedin}
                             onChange={handleChange}
                             placeholder="linkedin.com/in/..."
-                            className="w-full pl-8 pr-2.5 py-2 rounded-xl bg-white border border-[var(--latte)] text-xs text-[var(--espresso)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--caramel)] transition-all shadow-2xs"
+                            className="w-full pl-8 pr-2.5 py-2 rounded-xl neu-input text-xs text-[var(--espresso)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--caramel)] transition-all"
                           />
                         </div>
                       </div>
@@ -253,7 +250,7 @@ export default function EmailModal({ isOpen, onClose }) {
                             value={formData.github}
                             onChange={handleChange}
                             placeholder="github.com/..."
-                            className="w-full pl-8 pr-2.5 py-2 rounded-xl bg-white border border-[var(--latte)] text-xs text-[var(--espresso)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--caramel)] transition-all shadow-2xs"
+                            className="w-full pl-8 pr-2.5 py-2 rounded-xl neu-input text-xs text-[var(--espresso)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--caramel)] transition-all"
                           />
                         </div>
                       </div>
@@ -271,7 +268,7 @@ export default function EmailModal({ isOpen, onClose }) {
                             value={formData.portfolio}
                             onChange={handleChange}
                             placeholder="yourwebsite.com"
-                            className="w-full pl-8 pr-2.5 py-2 rounded-xl bg-white border border-[var(--latte)] text-xs text-[var(--espresso)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--caramel)] transition-all shadow-2xs"
+                            className="w-full pl-8 pr-2.5 py-2 rounded-xl neu-input text-xs text-[var(--espresso)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--caramel)] transition-all"
                           />
                         </div>
                       </div>
@@ -290,7 +287,7 @@ export default function EmailModal({ isOpen, onClose }) {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Hi Nigam, I'd like to discuss..."
-                      className="w-full p-3 rounded-xl bg-white border border-[var(--latte)] text-sm text-[var(--espresso)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--caramel)] focus:ring-1 focus:ring-[var(--caramel)] transition-all resize-none shadow-2xs"
+                      className="w-full p-3 rounded-xl neu-input text-sm text-[var(--espresso)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:border-[var(--caramel)] focus:ring-1 focus:ring-[var(--caramel)] transition-all resize-none"
                     />
                   </div>
 
@@ -299,23 +296,23 @@ export default function EmailModal({ isOpen, onClose }) {
                     <button
                       type="button"
                       onClick={onClose}
-                      className="px-4 py-2.5 rounded-xl border border-[var(--latte)] bg-white hover:bg-[var(--cream-dark)] text-xs font-semibold text-[var(--espresso)] transition-all cursor-pointer"
+                      className="px-4 py-2.5 rounded-xl neu-btn text-xs font-semibold cursor-pointer"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={status === "submitting"}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[var(--espresso)] hover:bg-[var(--mocha)] text-white font-semibold text-sm transition-all shadow-md hover:-translate-y-0.5 disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl neu-btn neu-btn-primary font-bold text-sm disabled:opacity-50 cursor-pointer"
                     >
                       {status === "submitting" ? (
                         <>
-                          <Loader2 size={16} className="animate-spin text-[var(--gold)]" />
+                          <Loader2 size={16} className="animate-spin text-[var(--caramel)]" />
                           Sending...
                         </>
                       ) : (
                         <>
-                          <Send size={15} className="text-[var(--gold)]" />
+                          <Send size={15} className="text-[var(--caramel)]" />
                           Send Email
                         </>
                       )}
