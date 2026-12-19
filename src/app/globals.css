@@ -1,25 +1,48 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
-:root {
-  /* Neumorphism palette (variable names kept so markup is unchanged) */
-  --cream: #e6e7ee;        /* base surface */
-  --cream-dark: #e6e7ee;
-  --latte: #d1d9e6;
-  --espresso: #31344b;     /* headings */
-  --mocha: #44476a;        /* body text */
-  --caramel: #2d4cc8;      /* accent */
-  --gold: #8fa4ff;         /* accent on dark surfaces */
-  --steam: #ecf0f3;
-  --ink: #31344b;
-  --muted: #66799e;
-  --card: #e6e7ee;
-  --border: #d1d9e6;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-  --neu-dark: #b8b9be;
+:root {
+  /* ── Light theme palette ── */
+  --pal-1: #FFF1E4;   /* base surface */
+  --pal-2: #FFD6DC;   /* soft pink — glows, selection, terminal highlights */
+  --pal-3: #EDBECA;   /* mauve — borders, dots, secondary glows */
+  --pal-4: #CB7087;   /* rose — accent fills, icons, charts */
+
+  /* Neumorphism tokens (variable names kept so markup is unchanged) */
+  --cream: var(--pal-1);
+  --cream-dark: var(--pal-1);
+  --latte: var(--pal-3);
+  --espresso: #5a2436;     /* headings — deep shade of #CB7087 */
+  --mocha: #6e3a4b;        /* body text */
+  --caramel: #a84a63;      /* accent text — #CB7087 deepened for contrast */
+  --gold: var(--pal-2);    /* highlight on dark terminal surfaces */
+  --steam: var(--pal-2);
+  --ink: #5a2436;
+  --muted: #8a5566;
+  --card: var(--pal-1);
+  --border: #f1d6cf;
+
+  --accent-fill: var(--pal-4);
+  --glow-1: var(--pal-2);
+  --glow-2: var(--pal-3);
+  --glow-3: var(--pal-4);
+  --dot: rgba(203, 112, 135, 0.22);
+  --icon-1: #a84a63;
+  --icon-2: var(--pal-4);
+  --icon-3: #b06a85;
+  --icon-4: #c9677a;
+  --chart-1: #a84a63;
+  --chart-2: var(--pal-4);
+  --chart-3: #d99aab;
+  --term-bg: #4a2335;
+  --term-bg-2: #3d1c2c;
+  --overlay: rgba(74, 35, 53, 0.4);
+  --selection: rgba(255, 214, 220, 0.9);
+
+  --neu-dark: #e3c9b9;
   --neu-light: #ffffff;
-  /* Every shadow list has the same 4 slots (2 outer + 2 inset) so the browser
-     can animate smoothly between raised and pressed states instead of jumping. */
   --neu-raised: 6px 6px 12px var(--neu-dark), -6px -6px 12px var(--neu-light),
     inset 0 0 0 transparent, inset 0 0 0 transparent;
   --neu-raised-hover: 9px 9px 18px var(--neu-dark), -9px -9px 18px var(--neu-light),
@@ -30,6 +53,52 @@
     inset 2px 2px 5px var(--neu-dark), inset -3px -3px 7px var(--neu-light);
   --neu-pressed: 0 0 0 transparent, 0 0 0 transparent,
     inset 3px 3px 7px var(--neu-dark), inset -4px -4px 9px var(--neu-light);
+}
+
+[data-theme="dark"] {
+  /* ── Dark theme palette ── */
+  --pal-1: #1D356D;   /* navy — base surface */
+  --pal-2: #52366F;   /* purple — secondary glows, terminal */
+  --pal-3: #86396E;   /* plum — borders accents, glows */
+  --pal-4: #C23E73;   /* magenta — accent fills, icons, charts */
+
+  --cream: var(--pal-1);
+  --cream-dark: var(--pal-1);
+  --latte: var(--pal-3);
+  --espresso: #fbeef5;
+  --mocha: #e2d6ea;
+  --caramel: #f48db4;      /* accent text — #C23E73 lightened for contrast */
+  --gold: #f9a8c9;
+  --steam: var(--pal-2);
+  --ink: #fbeef5;
+  --muted: #b7bddd;
+  --card: var(--pal-1);
+  --border: #2a4682;
+
+  --accent-fill: var(--pal-4);
+  --glow-1: var(--pal-4);
+  --glow-2: var(--pal-3);
+  --glow-3: var(--pal-2);
+  --dot: rgba(194, 62, 115, 0.28);
+  --icon-1: #f48db4;
+  --icon-2: #d98ac4;
+  --icon-3: #b39ae0;
+  --icon-4: #9fb5ee;
+  --chart-1: #f48db4;
+  --chart-2: var(--pal-4);
+  --chart-3: #b39ae0;
+  --term-bg: #12244d;
+  --term-bg-2: #0f1d40;
+  --overlay: rgba(8, 14, 34, 0.6);
+  --selection: rgba(194, 62, 115, 0.45);
+
+  --neu-dark: #11214a;
+  --neu-light: #294a8f;
+  color-scheme: dark;
+}
+
+body {
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 /* Tailwind v4 defaults border-color to currentColor (dark text). Any element that
@@ -66,7 +135,7 @@ body {
 }
 
 ::selection {
-  background: rgba(45, 76, 200, 0.18);
+  background: var(--selection);
   color: var(--espresso);
 }
 

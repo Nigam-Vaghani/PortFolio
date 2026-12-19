@@ -105,7 +105,7 @@ export default function EmailModal({ isOpen, onClose }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#31344b]/40 backdrop-blur-md"
+            className="fixed inset-0 bg-[var(--overlay)] backdrop-blur-md"
           />
 
           {/* Modal Card matching cream, espresso, caramel design system */}
@@ -145,7 +145,7 @@ export default function EmailModal({ isOpen, onClose }) {
             <div className="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
               {status === "success" ? (
                 <div className="py-8 text-center space-y-4">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full neu-inset text-emerald-600">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full neu-inset text-emerald-600 dark:text-emerald-400">
                     <CheckCircle2 size={36} />
                   </div>
                   <h4 className="text-xl font-bold text-[var(--espresso)]">Message Sent Successfully!</h4>
@@ -165,8 +165,8 @@ export default function EmailModal({ isOpen, onClose }) {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {status === "error" && errorMessage && (
-                    <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm">
-                      <AlertCircle size={18} className="shrink-0 mt-0.5 text-rose-500" />
+                    <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-300 text-xs sm:text-sm">
+                      <AlertCircle size={18} className="shrink-0 mt-0.5 text-rose-500 dark:text-rose-400" />
                       <div>{errorMessage}</div>
                     </div>
                   )}
@@ -176,7 +176,7 @@ export default function EmailModal({ isOpen, onClose }) {
                     {/* Name */}
                     <div>
                       <label className="block text-xs font-semibold text-[var(--espresso)] mb-1.5">
-                        Your Name <span className="text-rose-500">*</span>
+                        Your Name <span className="text-rose-500 dark:text-rose-400">*</span>
                       </label>
                       <div className="relative">
                         <User size={15} className="absolute left-3 top-3 text-[var(--muted)]" />
@@ -195,7 +195,7 @@ export default function EmailModal({ isOpen, onClose }) {
                     {/* Email */}
                     <div>
                       <label className="block text-xs font-semibold text-[var(--espresso)] mb-1.5">
-                        Your Email <span className="text-rose-500">*</span>
+                        Your Email <span className="text-rose-500 dark:text-rose-400">*</span>
                       </label>
                       <div className="relative">
                         <Mail size={15} className="absolute left-3 top-3 text-[var(--muted)]" />
@@ -278,7 +278,7 @@ export default function EmailModal({ isOpen, onClose }) {
                   {/* Message Field (Mandatory) */}
                   <div className="pt-1">
                     <label className="block text-xs font-semibold text-[var(--espresso)] mb-1.5">
-                      Message <span className="text-rose-500">*</span>
+                      Message <span className="text-rose-500 dark:text-rose-400">*</span>
                     </label>
                     <textarea
                       name="message"

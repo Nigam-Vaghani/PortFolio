@@ -22,7 +22,15 @@ import {
   Copy,
   ChevronRight,
   Star,
-  Sparkles
+  Sparkles,
+  Wind,
+  Network,
+  Briefcase,
+  Play,
+  StepBack,
+  StepForward,
+  Lock,
+  FolderGit2
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import EmailModal from "../components/EmailModal";
@@ -85,7 +93,7 @@ function Section({ id, className = "", children }) {
 
 // ─── Project Showcases ─────────────────────────────────────────────────────────
 const NovaGatewayDemo = () => (
-  <div className="h-full w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#2b2e45] shadow-[var(--neu-raised)] font-mono text-xs flex flex-col">
+  <div className="h-full w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--term-bg)] shadow-[var(--neu-raised)] font-mono text-xs flex flex-col">
     <div className="flex items-center gap-2 border-b border-white/10 bg-black/30 px-4 py-3">
       <div className="flex gap-1.5">
         <div className="h-2.5 w-2.5 rounded-full bg-[#ff5f56]" />
@@ -131,7 +139,7 @@ const NovaGatewayDemo = () => (
         <motion.div
           animate={{ x: ["0%", "100%"] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-[var(--gold)] shadow-[0_0_6px_rgba(143,164,255,0.8)]"
+          className="absolute top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-[var(--gold)] shadow-[0_0_6px_var(--gold)]"
         />
       </div>
       <div className="flex items-center gap-2">
@@ -142,7 +150,7 @@ const NovaGatewayDemo = () => (
         <motion.div
           animate={{ x: ["0%", "100%"] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: "linear", delay: 0.9 }}
-          className="absolute top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_6px_rgba(96,165,250,0.8)]"
+          className="absolute top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-[var(--accent-fill)] shadow-[0_0_6px_var(--accent-fill)]"
         />
       </div>
       <div className="flex items-center gap-2">
@@ -166,7 +174,7 @@ const EvidenceAIDemo = () => (
     </div>
 
     <div className="flex-1 p-4 flex flex-col gap-3 bg-[var(--cream)]/30">
-      <div className="self-end max-w-[80%] rounded-2xl rounded-tr-sm bg-[var(--espresso)] px-3.5 py-2.5 text-white text-xs leading-relaxed shadow-sm">
+      <div className="self-end max-w-[80%] rounded-2xl rounded-tr-sm bg-[var(--espresso)] px-3.5 py-2.5 text-[var(--cream)] text-xs leading-relaxed shadow-sm">
         What's our hardware procurement policy?
       </div>
 
@@ -179,7 +187,7 @@ const EvidenceAIDemo = () => (
           <span className="text-[10px] bg-[var(--cream)] text-[var(--muted)] px-2 py-0.5 rounded-md border border-[var(--border)] flex items-center gap-1">
             <ExternalLink size={9} /> Employee_Handbook_v2.pdf (pg 12)
           </span>
-          <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
+          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
             <Check size={10} /> Verified
           </span>
         </div>
@@ -192,10 +200,10 @@ const InvoiceDemo = () => (
   <div className="h-full w-full rounded-2xl overflow-hidden neu-raised flex flex-col">
     <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--cream)] px-4 py-3">
       <div className="flex items-center gap-2">
-        <Activity size={14} className="text-emerald-500" />
+        <Activity size={14} className="text-emerald-500 dark:text-emerald-400" />
         <span className="text-xs font-semibold text-[var(--espresso)]">Financial Ledger Engine</span>
       </div>
-      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full neu-inset text-emerald-700">
+      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full neu-inset text-emerald-700 dark:text-emerald-300">
         Live DB
       </span>
     </div>
@@ -208,7 +216,7 @@ const InvoiceDemo = () => (
         <div key={item.label} className="rounded-xl neu-inset p-3">
           <div className="text-[10px] font-mono text-[var(--muted)] uppercase tracking-wider">{item.label}</div>
           <div className="text-lg font-bold text-[var(--espresso)] mt-1">{item.value}</div>
-          <div className={`text-[10px] mt-1 font-medium ${item.up === true ? "text-emerald-600" : "text-[var(--caramel)]"}`}>
+          <div className={`text-[10px] mt-1 font-medium ${item.up === true ? "text-emerald-600 dark:text-emerald-400" : "text-[var(--caramel)]"}`}>
             {item.up === true ? "↑" : item.up === false ? "↓" : "●"} {item.change}
           </div>
         </div>
@@ -234,7 +242,7 @@ const InvoiceDemo = () => (
 );
 
 const AutomationDemo = () => (
-  <div className="h-full w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#262940] shadow-[var(--neu-raised)] font-mono text-xs flex flex-col">
+  <div className="h-full w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--term-bg-2)] shadow-[var(--neu-raised)] font-mono text-xs flex flex-col">
     <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
       <div className="flex gap-1.5">
         <div className="h-2.5 w-2.5 rounded-full bg-white/20" />
@@ -281,6 +289,205 @@ const AutomationDemo = () => (
   </div>
 );
 
+const AirSenseDemo = () => (
+  <div className="h-full w-full rounded-2xl overflow-hidden neu-raised flex flex-col">
+    <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--cream)] px-4 py-3">
+      <div className="flex items-center gap-2">
+        <Wind size={14} className="text-[var(--caramel)]" />
+        <span className="text-xs font-semibold text-[var(--espresso)]">AirSense — AQI Forecast</span>
+      </div>
+      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full neu-inset text-[var(--caramel)]">
+        36 State Models
+      </span>
+    </div>
+
+    <div className="flex-1 p-4 flex flex-col gap-3">
+      <div className="grid grid-cols-3 gap-2.5">
+        {[
+          { state: "Delhi", aqi: 212, tone: "text-rose-600 dark:text-rose-400" },
+          { state: "Gujarat", aqi: 118, tone: "text-amber-600 dark:text-amber-300" },
+          { state: "Kerala", aqi: 42, tone: "text-emerald-600 dark:text-emerald-400" },
+        ].map((s) => (
+          <div key={s.state} className="rounded-xl neu-inset p-2.5 text-center">
+            <div className="text-[9px] font-mono uppercase tracking-wider text-[var(--muted)]">{s.state}</div>
+            <div className={`text-lg font-black mt-0.5 ${s.tone}`}>{s.aqi}</div>
+            <div className="text-[9px] text-[var(--muted)]">AQI · +24h</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="rounded-xl neu-inset p-3 flex-1 flex flex-col">
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-[10px] font-mono text-[var(--muted)] uppercase tracking-wider">PM2.5 · 24h history → 72h forecast</span>
+        </div>
+        <div className="flex items-end gap-1 flex-1 min-h-[48px]">
+          {[40, 46, 52, 61, 58, 66, 72, 69, 63, 57, 54, 60, 64, 70, 74, 68].map((h, i) => (
+            <motion.div
+              key={i}
+              initial={{ height: 0 }}
+              whileInView={{ height: `${h}%` }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.03, ease: "easeOut" }}
+              className={`flex-1 rounded-sm ${i < 9 ? "bg-[var(--espresso)]" : "bg-[var(--accent-fill)]"}`}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between text-[10px] font-mono text-[var(--muted)]">
+        <span>model: airsense-state-gj@champion</span>
+        <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1"><Check size={10} /> drift: none</span>
+      </div>
+    </div>
+  </div>
+);
+
+const NovaTorrentDemo = () => (
+  <div className="h-full w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--term-bg)] shadow-[var(--neu-raised)] font-mono text-xs flex flex-col">
+    <div className="flex items-center gap-2 border-b border-white/10 bg-black/20 px-4 py-3">
+      <div className="flex gap-1.5">
+        <div className="h-2.5 w-2.5 rounded-full bg-[#ff5f56]" />
+        <div className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
+        <div className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" />
+      </div>
+      <span className="ml-2 text-[11px] text-white/40 font-medium">novatorrent — swarm</span>
+      <span className="ml-auto inline-flex items-center gap-1.5 text-[10px] text-[var(--gold)] font-semibold">
+        <Network size={11} /> 12 peers
+      </span>
+    </div>
+
+    <div className="flex-1 p-4 space-y-3 text-[11px] text-white/70">
+      <div className="flex items-center gap-2">
+        <span className="text-[var(--gold)]">❯</span>
+        <span className="text-white/50">nova download dataset.ntorrent</span>
+      </div>
+      {[
+        { peer: "peer-a3f1", pct: 100 },
+        { peer: "peer-9c02", pct: 82 },
+        { peer: "peer-17be", pct: 64 },
+        { peer: "peer-d4e8", pct: 41 },
+      ].map((p, i) => (
+        <div key={p.peer} className="flex items-center gap-3">
+          <span className="w-16 shrink-0 text-white/50">{p.peer}</span>
+          <div className="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${p.pct}%` }}
+              transition={{ duration: 1.4, delay: i * 0.25, ease: "easeOut" }}
+              className="h-full rounded-full bg-[var(--accent-fill)]"
+            />
+          </div>
+          <span className="w-9 text-right text-white/40">{p.pct}%</span>
+        </div>
+      ))}
+      <div className="pl-4 border-l border-white/10 space-y-1.5 py-1">
+        <div className="flex items-center gap-2"><span className="text-[var(--gold)]">✓</span> chunk 214/256 verified (sha256)</div>
+        <div className="flex items-center gap-2"><span className="text-[var(--gold)]">✓</span> tracker unreachable → Kademlia DHT fallback</div>
+      </div>
+    </div>
+  </div>
+);
+
+const JobRadarDemo = () => (
+  <div className="h-full w-full rounded-2xl overflow-hidden neu-raised flex flex-col">
+    <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--cream)] px-4 py-3">
+      <div className="flex items-center gap-2">
+        <Briefcase size={14} className="text-[var(--caramel)]" />
+        <span className="text-xs font-semibold text-[var(--espresso)]">JobRadar — AI Matches</span>
+      </div>
+      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full neu-inset text-emerald-700 dark:text-emerald-300">
+        3 new today
+      </span>
+    </div>
+
+    <div className="flex-1 p-4 flex flex-col gap-2.5">
+      {[
+        { role: "Backend Engineer", co: "Fintech · Remote", match: 94, status: "New" },
+        { role: "ML Platform Engineer", co: "SaaS · Bengaluru", match: 88, status: "Applied" },
+        { role: "Python Developer", co: "Startup · Ahmedabad", match: 81, status: "Interview" },
+      ].map((j, i) => (
+        <motion.div
+          key={j.role}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: i * 0.15 }}
+          className="rounded-xl neu-raised-sm p-3 flex items-center gap-3"
+        >
+          <div className="h-10 w-10 shrink-0 rounded-full neu-inset flex items-center justify-center text-xs font-black text-[var(--caramel)]">
+            {j.match}%
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="text-xs font-bold text-[var(--espresso)] truncate">{j.role}</div>
+            <div className="text-[10px] text-[var(--muted)]">{j.co}</div>
+          </div>
+          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md neu-inset text-[var(--mocha)]">{j.status}</span>
+        </motion.div>
+      ))}
+    </div>
+  </div>
+);
+
+const AlgoSimulatorDemo = () => {
+  const points = [
+    [18, 22, 0], [26, 30, 0], [22, 40, 0], [32, 24, 0], [14, 34, 0],
+    [70, 62, 1], [78, 70, 1], [64, 74, 1], [84, 58, 1], [72, 80, 1],
+    [60, 26, 2], [68, 18, 2], [74, 30, 2], [56, 34, 2],
+  ];
+  const colors = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)"];
+  const centroids = [[22, 30], [74, 69], [65, 27]];
+  return (
+    <div className="h-full w-full rounded-2xl overflow-hidden neu-raised flex flex-col">
+      <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--cream)] px-4 py-3">
+        <div className="flex items-center gap-2">
+          <Cpu size={14} className="text-[var(--caramel)]" />
+          <span className="text-xs font-semibold text-[var(--espresso)]">AlgoSimulator — K-Means</span>
+        </div>
+        <span className="text-[10px] font-mono text-[var(--muted)]">step 7 / 24</span>
+      </div>
+
+      <div className="flex-1 p-4 flex flex-col gap-3">
+        <div className="rounded-xl neu-inset flex-1 relative min-h-[120px]">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+            {points.map(([x, y, c], i) => (
+              <motion.circle
+                key={i}
+                cx={x} cy={y} r="2.2"
+                fill={colors[c]}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: i * 0.05 }}
+              />
+            ))}
+            {centroids.map(([x, y], i) => (
+              <motion.g
+                key={`c${i}`}
+                initial={{ x: 50 - x, y: 50 - y }}
+                animate={{ x: 0, y: 0 }}
+                transition={{ duration: 1.2, delay: 0.6, ease: "easeOut" }}
+              >
+                <circle cx={x} cy={y} r="4" fill="none" stroke={colors[i]} strokeWidth="1.2" />
+                <circle cx={x} cy={y} r="1.2" fill={colors[i]} />
+              </motion.g>
+            ))}
+          </svg>
+        </div>
+
+        <p className="text-[11px] text-[var(--mocha)] leading-relaxed">
+          <span className="font-bold text-[var(--espresso)]">Step 7:</span> point (2.1, 3.4) is 1.2 from centroid A and 3.8 from B, so it is assigned to A.
+        </p>
+
+        <div className="flex items-center justify-center gap-2.5">
+          {[StepBack, Play, StepForward].map((Icon, i) => (
+            <span key={i} className={`flex items-center justify-center rounded-full neu-raised-sm text-[var(--caramel)] ${i === 1 ? "h-9 w-9" : "h-7 w-7"}`}>
+              <Icon size={i === 1 ? 14 : 12} />
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 // ─── Data ─────────────────────────────────────────────────────────────────────
 const PROJECTS = [
   {
@@ -301,6 +508,23 @@ const PROJECTS = [
     Demo: NovaGatewayDemo,
   },
   {
+    id: "airsense",
+    tag: "MLOps & Forecasting",
+    title: "AirSense",
+    subtitle: "Pan-India Air Quality Forecasting MLOps Platform",
+    description:
+      "End-to-end MLOps platform forecasting PM2.5, PM10 and AQI (CPCB & US-EPA) for 420 cities across all 36 states/UTs. Per-state XGBoost models in an MLflow registry with LRU-cached serving, zero-downtime fallback routing, and drift monitoring.",
+    metrics: [
+      { label: "Coverage", value: "36 States/UTs" },
+      { label: "Models", value: "Per-State XGBoost" },
+      { label: "Serving", value: "LRU + Fallback" },
+    ],
+    stack: ["FastAPI", "XGBoost", "MLflow", "Kafka", "Airflow", "Kubernetes", "React"],
+    repo: "PRIVATE",
+    demo: null,
+    Demo: AirSenseDemo,
+  },
+  {
     id: "evidence",
     tag: "Applied AI & RAG",
     title: "EvidenceAI",
@@ -316,6 +540,57 @@ const PROJECTS = [
     repo: "https://github.com/Nigam-Vaghani/EvidenceAI",
     demo: null,
     Demo: EvidenceAIDemo,
+  },
+  {
+    id: "novatorrent",
+    tag: "Peer-to-Peer Systems",
+    title: "NovaTorrent",
+    subtitle: "Decentralized BitTorrent-Inspired File Sharing",
+    description:
+      "Splits files into verified chunks and downloads them from many peers in parallel over a custom protobuf TCP protocol. A FastAPI tracker monitors swarm health, with a Kademlia-inspired DHT so peers still find each other when the tracker is down.",
+    metrics: [
+      { label: "Discovery", value: "Tracker + DHT" },
+      { label: "Integrity", value: "Chunk-Verified" },
+      { label: "Transport", value: "TCP + Protobuf" },
+    ],
+    stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "Protobuf", "Docker", "Prometheus"],
+    repo: "https://github.com/Nigam-Vaghani/NovaTorrent",
+    demo: null,
+    Demo: NovaTorrentDemo,
+  },
+  {
+    id: "jobradar",
+    tag: "AI Product",
+    title: "JobRadar AI",
+    subtitle: "AI-Powered Job Aggregation & Application Tracking",
+    description:
+      "Discovers jobs before everyone else: aggregates listings, matches them to your profile with AI, sends alerts, and tracks every application end to end, replacing the spreadsheet of rejections.",
+    metrics: [
+      { label: "Matching", value: "AI-Scored" },
+      { label: "Alerts", value: "Real-time" },
+      { label: "Tracking", value: "End-to-End" },
+    ],
+    stack: ["FastAPI", "PostgreSQL", "Redis", "Alembic", "React", "TypeScript"],
+    repo: "PRIVATE",
+    demo: null,
+    Demo: JobRadarDemo,
+  },
+  {
+    id: "algosim",
+    tag: "Interactive Learning",
+    title: "AlgoSimulator",
+    subtitle: "A Step Debugger for Machine-Learning Algorithms",
+    description:
+      "Watch ML algorithms run step by step on built-in data or your own: play, step back, scrub the timeline, and see the pseudocode line, live math and narration for every step, then export the Python that reproduces the run. Fully client-side and static.",
+    metrics: [
+      { label: "Controls", value: "Step / Scrub" },
+      { label: "Your Data", value: "In-Browser" },
+      { label: "Export", value: "Python Code" },
+    ],
+    stack: ["TypeScript", "Astro", "MDX", "Canvas", "Vitest", "Cloudflare"],
+    repo: "PRIVATE",
+    demo: null,
+    Demo: AlgoSimulatorDemo,
   },
   {
     id: "invoice",
@@ -350,6 +625,86 @@ const PROJECTS = [
     repo: "https://github.com/Nigam-Vaghani/ai-test-automation",
     demo: null,
     Demo: AutomationDemo,
+  },
+];
+
+const MORE_PROJECTS = [
+  {
+    title: "AutoStudio AI",
+    tag: "AI Automation",
+    body: "Local-first AI system for producing Hindi YouTube videos: a research engine over scholarly papers, RSS and YouTube, with claim extraction and provenance tracking through a local LLM (Ollama).",
+    stack: ["FastAPI", "Ollama", "Alembic", "React"],
+    repo: "PRIVATE",
+  },
+  {
+    title: "LinkedIn Post Studio",
+    tag: "AI Content",
+    body: "Drafts LinkedIn posts from fresh tech news or your own fact bank, lets you review and edit them, and publishes through the official LinkedIn API. Nothing posts without your approval.",
+    stack: ["FastAPI", "SQLAlchemy", "React 19", "TanStack Query"],
+    repo: "PRIVATE",
+  },
+  {
+    title: "Freight Tiger",
+    tag: "Anomaly Detection · RAG",
+    body: "Shipping-cost watcher that flags cost surges against rolling 8-week and peer-route baselines, then justifies them with RAG behind deterministic anti-hallucination guardrails.",
+    stack: ["Python", "RAG", "Pandas", "Guardrails"],
+    repo: "https://github.com/Nigam-Vaghani/Freightiger",
+  },
+  {
+    title: "FoodieHub",
+    tag: "Microservices",
+    body: "Cloud-native food ordering platform: 5 independent FastAPI services with a database per service behind an Nginx gateway, server-side pricing, and live order-state updates.",
+    stack: ["FastAPI", "Docker", "Nginx", "SQLite"],
+    repo: "https://github.com/Nigam-Vaghani/FoodieHub",
+  },
+  {
+    title: "NovaGuard",
+    tag: "Browser Extension",
+    body: "Chrome extension that tracks where your time goes, checks whether YouTube videos match your learning goals, and pulls you back when you drift, with a local Python dashboard.",
+    stack: ["JavaScript", "Chrome APIs", "Python"],
+    repo: "PRIVATE",
+  },
+  {
+    title: "VendorBridge ERP",
+    tag: "Business Platform",
+    body: "Role-based B2B procurement system: RFQs, vendor bidding portal, side-by-side bid comparison, multi-stage approvals, auto-generated POs and invoices, and spend analytics.",
+    stack: ["FastAPI", "SQLAlchemy", "React", "JWT", "Recharts"],
+    repo: "https://github.com/Nigam-Vaghani/VendorBridgeOdOO",
+  },
+  {
+    title: "UWU Companion",
+    tag: "Desktop App · Rust",
+    body: "AI-powered desktop pet and productivity assistant: a transparent always-on-top companion with Groq-powered chat, XP and achievements, reminders, and system monitoring.",
+    stack: ["Rust", "Tauri", "React", "Groq API", "SQLite"],
+    repo: "https://github.com/Nigam-Vaghani/uwu",
+  },
+  {
+    title: "NovaOS",
+    tag: "Developer Tooling",
+    body: "Local developer assistant that runs dev tasks from plain-language terminal commands: project analysis with AI summaries, import clean-up, and safe undo.",
+    stack: ["Python", "CLI", "LLM"],
+    repo: "https://github.com/Nigam-Vaghani/NovaOs",
+  },
+  {
+    title: "GitMate",
+    tag: "Developer Tooling",
+    body: "Menu-driven Git workflows that wrap everyday operations (safe pulls, branch switching, file history, .gitignore clean-up) in guided terminal flows.",
+    stack: ["Python", "Git", "CLI"],
+    repo: "https://github.com/Nigam-Vaghani/GitMate",
+  },
+  {
+    title: "cli-codeforces",
+    tag: "Developer Tooling",
+    body: "Codeforces automation CLI with a real Playwright browser session for login, built on Typer and Rich.",
+    stack: ["Python", "Typer", "Rich", "Playwright"],
+    repo: "https://github.com/Nigam-Vaghani/codeforces_cli",
+  },
+  {
+    title: "MicroStack Lab",
+    tag: "Infrastructure",
+    body: "Hands-on microservices lab: auth, product and analytics services behind Nginx with load balancing, reverse proxying, HTTP caching, Redis and PostgreSQL.",
+    stack: ["Docker", "Nginx", "Redis", "PostgreSQL"],
+    repo: "https://github.com/Nigam-Vaghani/MicroStack-Lab",
   },
 ];
 
@@ -410,14 +765,14 @@ export default function Home() {
         <div
           className="absolute inset-0 opacity-30"
           style={{
-            backgroundImage: `radial-gradient(circle, rgba(184,185,190,0.35) 1px, transparent 1px)`,
+            backgroundImage: `radial-gradient(circle, var(--dot) 1px, transparent 1px)`,
             backgroundSize: "28px 28px",
           }}
         />
         {/* Color blobs */}
-        <div className="absolute -top-40 -left-40 h-[600px] w-[600px] rounded-full bg-white/40 blur-[120px]" />
-        <div className="absolute top-1/3 -right-32 h-[500px] w-[500px] rounded-full bg-[#d1d9e6]/30 blur-[120px]" />
-        <div className="absolute bottom-0 left-1/3 h-[400px] w-[500px] rounded-full bg-white/30 blur-[100px]" />
+        <div className="absolute -top-40 -left-40 h-[600px] w-[600px] rounded-full bg-[var(--glow-1)]/40 blur-[120px]" />
+        <div className="absolute top-1/3 -right-32 h-[500px] w-[500px] rounded-full bg-[var(--glow-2)]/30 blur-[120px]" />
+        <div className="absolute bottom-0 left-1/3 h-[400px] w-[500px] rounded-full bg-[var(--glow-3)]/20 blur-[100px]" />
       </div>
 
       <Navbar onOpenEmailModal={() => setIsEmailModalOpen(true)} />
@@ -555,8 +910,8 @@ export default function Home() {
               className="relative flex items-center justify-center lg:justify-end"
             >
               {/* Multi-layer ambient glow */}
-              <div className="absolute h-96 w-96 rounded-full bg-white/50 blur-3xl -z-10 pointer-events-none" />
-              <div className="absolute h-64 w-64 rounded-full bg-[#d1d9e6]/40 blur-2xl -z-10 pointer-events-none" />
+              <div className="absolute h-96 w-96 rounded-full bg-[var(--glow-1)]/40 blur-3xl -z-10 pointer-events-none" />
+              <div className="absolute h-64 w-64 rounded-full bg-[var(--glow-2)]/40 blur-2xl -z-10 pointer-events-none" />
 
               <div className="relative">
                 {/* Floating badge — top left */}
@@ -593,14 +948,14 @@ export default function Home() {
                   className="relative h-72 w-72 sm:h-80 sm:w-80 lg:h-[340px] lg:w-[340px] rounded-full overflow-hidden"
                   style={{
                     boxShadow:
-                      "inset 2px 2px 5px #b8b9be, 0 0 0 1px #d1d9e6",
+                      "inset 2px 2px 5px var(--neu-dark), 0 0 0 1px var(--border)",
                   }}
                 >
                   {/* Inner vignette overlay for depth */}
                   <div className="absolute inset-0 z-10 pointer-events-none rounded-full"
                     style={{
                       background:
-                        "radial-gradient(ellipse at center, transparent 55%, rgba(49,52,75,0.15) 100%)",
+                        "radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.14) 100%)",
                     }}
                   />
                   {/* Subtle warm tint overlay */}
@@ -661,25 +1016,25 @@ export default function Home() {
                 icon: Server,
                 title: "Distributed Architecture",
                 body: "High-throughput reverse proxies, API gateways, rate limiting, and zero-downtime microservice communication.",
-                color: "text-[var(--caramel)]",
+                color: "text-[var(--icon-1)]",
               },
               {
                 icon: Cpu,
                 title: "Applied AI & RAG",
                 body: "Strictly grounded LLM workflows, mathematical vector embeddings, and citation-backed knowledge pipelines.",
-                color: "text-[#0056B3]",
+                color: "text-[var(--icon-2)]",
               },
               {
                 icon: Terminal,
                 title: "Developer Tooling",
                 body: "Automated exploratory testing frameworks, custom CLI tools, and resilient CI/CD pipelines.",
-                color: "text-[#18634B]",
+                color: "text-[var(--icon-3)]",
               },
               {
                 icon: Layers,
                 title: "Full-Stack Interfaces",
                 body: "End-to-end type safety, modern responsive web applications, and frictionless user experiences.",
-                color: "text-[#6f42c1]",
+                color: "text-[var(--icon-4)]",
               },
             ].map((cap) => {
               const Icon = cap.icon;
@@ -838,6 +1193,59 @@ export default function Home() {
                 </motion.div>
               </AnimatePresence>
             </div>
+
+            {/* More builds */}
+            <div className="mt-16">
+              <div className="mb-6 flex items-end justify-between gap-4">
+                <div>
+                  <span
+                    className="text-xs font-semibold tracking-[0.2em] uppercase text-[var(--caramel)] flex items-center gap-2"
+                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                  >
+                    <FolderGit2 size={13} /> More Builds
+                  </span>
+                  <h3 className="mt-2 text-2xl sm:text-3xl font-black tracking-tight text-[var(--espresso)]">
+                    Tools, Platforms & Experiments
+                  </h3>
+                </div>
+                <span className="hidden sm:inline text-[11px] text-[var(--muted)] font-mono neu-inset px-2 py-0.5 rounded-md">
+                  {MORE_PROJECTS.length} projects
+                </span>
+              </div>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {MORE_PROJECTS.map((p) => {
+                  const isPrivate = p.repo === "PRIVATE";
+                  const Card = isPrivate ? "div" : "a";
+                  return (
+                    <Card
+                      key={p.title}
+                      {...(isPrivate ? {} : { href: p.repo, target: "_blank", rel: "noreferrer" })}
+                      className="group card-glow rounded-2xl neu-raised p-5 flex flex-col"
+                    >
+                      <div className="flex items-start justify-between gap-3 mb-3">
+                        <span
+                          className="text-[10px] font-bold uppercase tracking-widest text-[var(--caramel)] neu-inset px-2 py-0.5 rounded-md"
+                          style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                        >
+                          {p.tag}
+                        </span>
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full neu-raised-sm text-[var(--muted)] group-hover:text-[var(--caramel)] transition-colors">
+                          {isPrivate ? <Lock size={13} /> : <Github size={14} />}
+                        </span>
+                      </div>
+                      <h4 className="text-base font-bold text-[var(--espresso)]">{p.title}</h4>
+                      <p className="mt-1.5 text-xs text-[var(--muted)] leading-relaxed flex-1">{p.body}</p>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {p.stack.map((t) => (
+                          <span key={t} className="skill-tag" style={{ borderRadius: "8px" }}>{t}</span>
+                        ))}
+                      </div>
+                    </Card>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </Section>
 
@@ -911,12 +1319,12 @@ export default function Home() {
             <div className="relative overflow-hidden rounded-3xl neu-raised p-10 sm:p-16 text-center">
               {/* Decorative elements */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-white/50 blur-3xl" />
-                <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-[#d1d9e6]/40 blur-3xl" />
+                <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[var(--glow-1)]/35 blur-3xl" />
+                <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-[var(--glow-3)]/30 blur-3xl" />
                 <div
                   className="absolute inset-0 opacity-[0.35]"
                   style={{
-                    backgroundImage: `radial-gradient(circle, rgba(184,185,190,0.6) 1px, transparent 1px)`,
+                    backgroundImage: `radial-gradient(circle, var(--dot) 1px, transparent 1px)`,
                     backgroundSize: "24px 24px",
                   }}
                 />
@@ -957,7 +1365,7 @@ export default function Home() {
                     className="inline-flex items-center gap-2 rounded-xl neu-btn px-4 py-3.5 text-xs font-bold cursor-pointer"
                   >
                     {copied ? (
-                      <span className="flex items-center gap-1 text-emerald-600 font-semibold">
+                      <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
                         <Check size={14} /> Copied!
                       </span>
                     ) : (

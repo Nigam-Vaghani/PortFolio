@@ -156,7 +156,7 @@ export default function Navbar({ onOpenEmailModal }) {
         }`}
       >
         <div
-          className="absolute inset-0 bg-[#31344b]/20 backdrop-blur-sm"
+          className="absolute inset-0 bg-[var(--overlay)] backdrop-blur-sm"
           onClick={() => setMobileOpen(false)}
         />
         <div
