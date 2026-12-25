@@ -24,6 +24,14 @@
   --card: var(--pal-1);
   --border: #f1dcb6;
 
+  /* Solid palette fills and the text colour that sits on each */
+  --fill-1: var(--pal-4);  --on-fill-1: #0e3132;
+  --fill-2: var(--pal-3);  --on-fill-2: #4a1a12;
+  --fill-3: var(--pal-2);  --on-fill-3: #4f3c00;
+  --fill-4: #1f6b6a;       --on-fill-4: #FFEFD2;
+  --header: var(--pal-2);
+  --panel: var(--pal-3);
+
   --accent-fill: var(--pal-4);
   --glow-1: var(--pal-2);
   --glow-2: var(--pal-3);
@@ -51,6 +59,8 @@
     inset 0 0 0 transparent, inset 0 0 0 transparent;
   --neu-inset: 0 0 0 transparent, 0 0 0 transparent,
     inset 2px 2px 5px var(--neu-dark), inset -3px -3px 7px var(--neu-light);
+  --neu-well: 0 0 0 transparent, 0 0 0 transparent,
+    inset 2px 2px 5px rgba(0, 0, 0, 0.28), inset -2px -2px 5px rgba(255, 255, 255, 0.28);
   --neu-pressed: 0 0 0 transparent, 0 0 0 transparent,
     inset 3px 3px 7px var(--neu-dark), inset -4px -4px 9px var(--neu-light);
 }
@@ -74,6 +84,14 @@
   --muted: #b7bddd;
   --card: var(--pal-1);
   --border: #2a4682;
+
+  /* Solid palette fills and the text colour that sits on each */
+  --fill-1: var(--pal-4);  --on-fill-1: #ffffff;
+  --fill-2: var(--pal-3);  --on-fill-2: #ffffff;
+  --fill-3: var(--pal-2);  --on-fill-3: #fbeef5;
+  --fill-4: #3a5ba8;       --on-fill-4: #ffffff;
+  --header: var(--pal-2);
+  --panel: var(--pal-3);
 
   --accent-fill: var(--pal-4);
   --glow-1: var(--pal-4);
@@ -375,14 +393,29 @@ body {
     box-shadow: var(--neu-pressed);
   }
   .neu-btn-primary {
-    color: var(--caramel);
+    background-color: var(--fill-1);
+    border-color: transparent;
+    color: var(--on-fill-1);
   }
   .neu-btn-primary:hover {
-    color: var(--espresso);
+    color: var(--on-fill-1);
+    box-shadow: var(--neu-well);
   }
   .neu-input {
     background-color: var(--cream);
     border: 1px solid var(--border);
     box-shadow: var(--neu-inset);
+  }
+  /* Palette fills: add to any neu-* element. Kept last so they win over the base surface. */
+  .fill-1 { background-color: var(--fill-1); color: var(--on-fill-1); border-color: transparent; }
+  .fill-2 { background-color: var(--fill-2); color: var(--on-fill-2); border-color: transparent; }
+  .fill-3 { background-color: var(--fill-3); color: var(--on-fill-3); border-color: transparent; }
+  .fill-4 { background-color: var(--fill-4); color: var(--on-fill-4); border-color: transparent; }
+  .neu-inset:is(.fill-1, .fill-2, .fill-3, .fill-4) { box-shadow: var(--neu-well); }
+  /* Coloured panel: soften the white highlight so buttons on it don't glow */
+  .neu-panel {
+    background-color: var(--panel);
+    --neu-raised-sm: 3px 3px 7px rgba(0, 0, 0, 0.22), -2px -2px 6px rgba(255, 255, 255, 0.22),
+      inset 0 0 0 transparent, inset 0 0 0 transparent;
   }
 }

@@ -28,7 +28,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Light mode" : "Dark mode"}
-      className="fixed bottom-8 right-5 sm:bottom-10 sm:right-7 z-[90] flex h-12 w-12 items-center justify-center rounded-full neu-btn text-[var(--caramel)] cursor-pointer"
+      className="fixed bottom-8 right-5 sm:bottom-10 sm:right-7 z-[90] flex h-12 w-12 items-center justify-center rounded-full neu-btn neu-btn-primary cursor-pointer"
     >
       <span className={`transition-transform duration-500 ${isDark ? "rotate-0" : "-rotate-90"}`}>
         {theme === null ? null : isDark ? <Sun size={18} /> : <Moon size={18} />}

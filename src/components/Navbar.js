@@ -68,7 +68,7 @@ export default function Navbar({ onOpenEmailModal }) {
               className="group flex items-center gap-2.5"
               aria-label="Home"
             >
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-xl neu-raised-sm text-[var(--caramel)] transition-all duration-300 group-hover:scale-105">
+              <div className="relative flex h-9 w-9 items-center justify-center rounded-xl neu-raised-sm fill-2 transition-all duration-300 group-hover:scale-105">
                 <Coffee size={16} />
                 {/* Steam */}
                 <span className="absolute -top-1.5 left-2.5 h-2 w-0.5 rounded-full bg-[var(--caramel)]/60 animate-steam opacity-0 group-hover:opacity-100" />
@@ -95,7 +95,7 @@ export default function Navbar({ onOpenEmailModal }) {
                   href={link.href}
                   className={`relative px-4 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 ${
                     activeSection === link.href.slice(1)
-                      ? "text-[var(--caramel)] neu-inset"
+                      ? "neu-inset fill-3"
                       : "text-[var(--muted)] border border-transparent hover:text-[var(--espresso)]"
                   }`}
                 >
@@ -118,7 +118,7 @@ export default function Navbar({ onOpenEmailModal }) {
                 onClick={handleHireClick}
                 className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl neu-btn neu-btn-primary font-bold cursor-pointer"
               >
-                <Coffee size={12} className="text-[var(--caramel)]" />
+                <Coffee size={12} />
                 Hire Me
               </button>
 

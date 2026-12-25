@@ -163,7 +163,7 @@ const NovaGatewayDemo = () => (
 
 const EvidenceAIDemo = () => (
   <div className="h-full w-full rounded-2xl overflow-hidden neu-raised flex flex-col">
-    <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--cream)] px-4 py-3">
+    <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--header)] px-4 py-3">
       <div className="flex items-center gap-2">
         <Zap size={14} className="text-[var(--caramel)]" />
         <span className="text-xs font-semibold text-[var(--espresso)]">EvidenceAI — RAG Interface</span>
@@ -198,7 +198,7 @@ const EvidenceAIDemo = () => (
 
 const InvoiceDemo = () => (
   <div className="h-full w-full rounded-2xl overflow-hidden neu-raised flex flex-col">
-    <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--cream)] px-4 py-3">
+    <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--header)] px-4 py-3">
       <div className="flex items-center gap-2">
         <Activity size={14} className="text-emerald-500 dark:text-emerald-400" />
         <span className="text-xs font-semibold text-[var(--espresso)]">Financial Ledger Engine</span>
@@ -291,7 +291,7 @@ const AutomationDemo = () => (
 
 const AirSenseDemo = () => (
   <div className="h-full w-full rounded-2xl overflow-hidden neu-raised flex flex-col">
-    <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--cream)] px-4 py-3">
+    <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--header)] px-4 py-3">
       <div className="flex items-center gap-2">
         <Wind size={14} className="text-[var(--caramel)]" />
         <span className="text-xs font-semibold text-[var(--espresso)]">AirSense — AQI Forecast</span>
@@ -390,7 +390,7 @@ const NovaTorrentDemo = () => (
 
 const JobRadarDemo = () => (
   <div className="h-full w-full rounded-2xl overflow-hidden neu-raised flex flex-col">
-    <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--cream)] px-4 py-3">
+    <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--header)] px-4 py-3">
       <div className="flex items-center gap-2">
         <Briefcase size={14} className="text-[var(--caramel)]" />
         <span className="text-xs font-semibold text-[var(--espresso)]">JobRadar — AI Matches</span>
@@ -437,7 +437,7 @@ const AlgoSimulatorDemo = () => {
   const centroids = [[22, 30], [74, 69], [65, 27]];
   return (
     <div className="h-full w-full rounded-2xl overflow-hidden neu-raised flex flex-col">
-      <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--cream)] px-4 py-3">
+      <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--header)] px-4 py-3">
         <div className="flex items-center gap-2">
           <Cpu size={14} className="text-[var(--caramel)]" />
           <span className="text-xs font-semibold text-[var(--espresso)]">AlgoSimulator — K-Means</span>
@@ -708,6 +708,9 @@ const MORE_PROJECTS = [
   },
 ];
 
+// Palette fills cycled across cards (see .fill-* in globals.css)
+const FILLS = ["fill-1", "fill-2", "fill-3", "fill-4"];
+
 const SKILLS = [
   {
     label: "Backend & Systems",
@@ -797,15 +800,15 @@ export default function Home() {
             >
               {/* Status badge */}
               <div className="mb-6 flex items-center gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full neu-inset px-4 py-1.5 text-xs font-semibold text-[var(--mocha)]">
+                <span className="inline-flex items-center gap-2 rounded-full neu-inset fill-3 px-4 py-1.5 text-xs font-semibold">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                   </span>
                   Major - COMPUTER SCIENCE
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full neu-inset px-3.5 py-1.5 text-xs font-semibold text-[var(--mocha)]">
-                  <Coffee size={12} className="text-[var(--caramel)]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full neu-inset fill-2 px-3.5 py-1.5 text-xs font-semibold">
+                  <Coffee size={12} />
                   Minor - ADAPTIVE AI
                 </span>
               </div>
@@ -838,11 +841,11 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="mt-7 max-w-md rounded-2xl neu-raised overflow-hidden"
               >
-                <div className="flex items-center gap-2 border-b border-[var(--border)] bg-[var(--cream)] px-4 py-2.5">
+                <div className="flex items-center gap-2 border-b border-[var(--border)] bg-[var(--header)] px-4 py-2.5">
                   <div className="flex gap-1.5">
-                    <div className="h-2 w-2 rounded-full bg-[var(--latte)]" />
-                    <div className="h-2 w-2 rounded-full bg-[var(--latte)]" />
-                    <div className="h-2 w-2 rounded-full bg-[var(--latte)]" />
+                    <div className="h-2 w-2 rounded-full bg-[var(--pal-3)]" />
+                    <div className="h-2 w-2 rounded-full bg-[var(--fill-4)]" />
+                    <div className="h-2 w-2 rounded-full bg-[var(--pal-4)]" />
                   </div>
                   <span className="ml-1 text-[11px] font-mono text-[var(--muted)]">$ whoami</span>
                   <span className="ml-auto text-xs">☕</span>
@@ -939,7 +942,7 @@ export default function Home() {
 
                 {/* Decorative outer ring */}
                 <div className="absolute -inset-3 rounded-full neu-raised pointer-events-none" />
-                <div className="absolute -inset-6 rounded-full neu-inset pointer-events-none" />
+                <div className="absolute -inset-6 rounded-full neu-inset fill-1 pointer-events-none" />
 
                 {/* Coffee image frame */}
                 <motion.div
@@ -1016,25 +1019,25 @@ export default function Home() {
                 icon: Server,
                 title: "Distributed Architecture",
                 body: "High-throughput reverse proxies, API gateways, rate limiting, and zero-downtime microservice communication.",
-                color: "text-[var(--icon-1)]",
+                color: "fill-1",
               },
               {
                 icon: Cpu,
                 title: "Applied AI & RAG",
                 body: "Strictly grounded LLM workflows, mathematical vector embeddings, and citation-backed knowledge pipelines.",
-                color: "text-[var(--icon-2)]",
+                color: "fill-2",
               },
               {
                 icon: Terminal,
                 title: "Developer Tooling",
                 body: "Automated exploratory testing frameworks, custom CLI tools, and resilient CI/CD pipelines.",
-                color: "text-[var(--icon-3)]",
+                color: "fill-3",
               },
               {
                 icon: Layers,
                 title: "Full-Stack Interfaces",
                 body: "End-to-end type safety, modern responsive web applications, and frictionless user experiences.",
-                color: "text-[var(--icon-4)]",
+                color: "fill-4",
               },
             ].map((cap) => {
               const Icon = cap.icon;
@@ -1083,7 +1086,7 @@ export default function Home() {
                     key={p.id}
                     onClick={() => setActiveProject(idx)}
                     className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer ${activeProject === idx
-                      ? "neu-raised-sm text-[var(--caramel)]"
+                      ? "neu-raised-sm fill-2"
                       : "border border-transparent text-[var(--muted)] hover:text-[var(--espresso)]"
                       }`}
                   >
@@ -1108,7 +1111,7 @@ export default function Home() {
                   <div className="p-7 sm:p-10 space-y-5 border-b lg:border-b-0 lg:border-r border-[var(--border)]">
                     <div className="flex items-center gap-2.5">
                       <span
-                        className="text-[10px] font-bold uppercase tracking-widest text-[var(--caramel)] neu-inset px-2.5 py-1 rounded-lg"
+                        className="text-[10px] font-bold uppercase tracking-widest neu-inset fill-3 px-2.5 py-1 rounded-lg"
                         style={{ fontFamily: "'JetBrains Mono', monospace" }}
                       >
                         {Project.tag}
@@ -1214,7 +1217,7 @@ export default function Home() {
               </div>
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {MORE_PROJECTS.map((p) => {
+                {MORE_PROJECTS.map((p, idx) => {
                   const isPrivate = p.repo === "PRIVATE";
                   const Card = isPrivate ? "div" : "a";
                   return (
@@ -1225,7 +1228,7 @@ export default function Home() {
                     >
                       <div className="flex items-start justify-between gap-3 mb-3">
                         <span
-                          className="text-[10px] font-bold uppercase tracking-widest text-[var(--caramel)] neu-inset px-2 py-0.5 rounded-md"
+                          className={`text-[10px] font-bold uppercase tracking-widest neu-inset px-2 py-0.5 rounded-md ${FILLS[idx % 4]}`}
                           style={{ fontFamily: "'JetBrains Mono', monospace" }}
                         >
                           {p.tag}
@@ -1270,7 +1273,7 @@ export default function Home() {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-5">
-              {SKILLS.map((group) => {
+              {SKILLS.map((group, idx) => {
                 const Icon = group.icon;
                 return (
                   <div
@@ -1279,7 +1282,7 @@ export default function Home() {
                   >
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-3">
-                        <div className="flex items-center justify-center h-9 w-9 rounded-full neu-raised-sm text-[var(--caramel)]">
+                        <div className={`flex items-center justify-center h-9 w-9 rounded-full neu-raised-sm ${FILLS[idx % 4]}`}>
                           <Icon size={16} />
                         </div>
                         <div>
@@ -1316,7 +1319,7 @@ export default function Home() {
         ═══════════════════════════════════════════════ */}
         <Section id="connect" className="border-t border-[var(--border)]">
           <div className="mx-auto max-w-4xl px-5 sm:px-8 py-20">
-            <div className="relative overflow-hidden rounded-3xl neu-raised p-10 sm:p-16 text-center">
+            <div className="relative overflow-hidden rounded-3xl neu-raised neu-panel p-10 sm:p-16 text-center">
               {/* Decorative elements */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[var(--glow-1)]/35 blur-3xl" />
@@ -1332,8 +1335,8 @@ export default function Home() {
 
               <div className="relative z-10">
                 <div className="flex justify-center mb-6">
-                  <span className="inline-flex items-center gap-2 rounded-full neu-inset px-4 py-2 text-xs font-bold text-[var(--mocha)]">
-                    <Coffee size={13} className="text-[var(--caramel)]" />
+                  <span className="inline-flex items-center gap-2 rounded-full neu-inset fill-3 px-4 py-2 text-xs font-bold">
+                    <Coffee size={13} />
                     Let's Grab a Coffee
                   </span>
                 </div>
@@ -1344,7 +1347,7 @@ export default function Home() {
                   <span className="gradient-text">exceptional.</span>
                 </h2>
 
-                <p className="mx-auto mt-4 max-w-lg text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+                <p className="mx-auto mt-4 max-w-lg text-sm sm:text-base text-[var(--espresso)] leading-relaxed">
                   Whether you have a backend challenge, an AI integration need, or simply
                   want to talk distributed systems over a cup of coffee — I'm always available.
                 </p>
@@ -1355,9 +1358,9 @@ export default function Home() {
                     onClick={() => setIsEmailModalOpen(true)}
                     className="group inline-flex items-center gap-2.5 rounded-xl neu-btn neu-btn-primary px-6 py-3.5 text-sm font-bold cursor-pointer"
                   >
-                    <Mail size={16} className="text-[var(--caramel)]" />
+                    <Mail size={16} />
                     Send Email (hello@nigamvaghani.dev)
-                    <Sparkles size={14} className="text-[var(--caramel)]" />
+                    <Sparkles size={14} />
                   </button>
                   <button
                     onClick={copyEmail}

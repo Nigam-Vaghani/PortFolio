@@ -117,9 +117,9 @@ export default function EmailModal({ isOpen, onClose }) {
             className="relative w-full max-w-xl rounded-2xl neu-raised text-[var(--ink)] overflow-hidden my-auto z-10"
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-5 sm:p-6 border-b border-[var(--border)] bg-[var(--cream-dark)]/60">
+            <div className="flex items-center justify-between p-5 sm:p-6 border-b border-[var(--border)] bg-[var(--header)]">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl neu-raised-sm text-[var(--caramel)]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl neu-raised-sm fill-2">
                   <Coffee size={18} />
                 </div>
                 <div>
@@ -307,12 +307,12 @@ export default function EmailModal({ isOpen, onClose }) {
                     >
                       {status === "submitting" ? (
                         <>
-                          <Loader2 size={16} className="animate-spin text-[var(--caramel)]" />
+                          <Loader2 size={16} className="animate-spin" />
                           Sending...
                         </>
                       ) : (
                         <>
-                          <Send size={15} className="text-[var(--caramel)]" />
+                          <Send size={15} />
                           Send Email
                         </>
                       )}
