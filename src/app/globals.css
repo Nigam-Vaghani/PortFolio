@@ -5,43 +5,43 @@
 
 :root {
   /* ── Light theme palette ── */
-  --pal-1: #FFF1E4;   /* base surface */
-  --pal-2: #FFD6DC;   /* soft pink — glows, selection, terminal highlights */
-  --pal-3: #EDBECA;   /* mauve — borders, dots, secondary glows */
-  --pal-4: #CB7087;   /* rose — accent fills, icons, charts */
+  --pal-1: #FFEFD2;   /* cream — base surface */
+  --pal-2: #FFF2A5;   /* butter — glows, selection, terminal highlights */
+  --pal-3: #F5A89A;   /* coral — dots, small accents, secondary glows */
+  --pal-4: #6AB0AF;   /* teal — accent fills, icons, charts */
 
   /* Neumorphism tokens (variable names kept so markup is unchanged) */
   --cream: var(--pal-1);
   --cream-dark: var(--pal-1);
   --latte: var(--pal-3);
-  --espresso: #5a2436;     /* headings — deep shade of #CB7087 */
-  --mocha: #6e3a4b;        /* body text */
-  --caramel: #a84a63;      /* accent text — #CB7087 deepened for contrast */
+  --espresso: #173f40;     /* headings — deep shade of #6AB0AF */
+  --mocha: #2f5352;        /* body text */
+  --caramel: #1f6b6a;      /* accent text — #6AB0AF deepened for readable contrast */
   --gold: var(--pal-2);    /* highlight on dark terminal surfaces */
   --steam: var(--pal-2);
-  --ink: #5a2436;
-  --muted: #8a5566;
+  --ink: #173f40;
+  --muted: #566a65;
   --card: var(--pal-1);
-  --border: #f1d6cf;
+  --border: #f1dcb6;
 
   --accent-fill: var(--pal-4);
   --glow-1: var(--pal-2);
   --glow-2: var(--pal-3);
   --glow-3: var(--pal-4);
-  --dot: rgba(203, 112, 135, 0.22);
-  --icon-1: #a84a63;
-  --icon-2: var(--pal-4);
-  --icon-3: #b06a85;
-  --icon-4: #c9677a;
-  --chart-1: #a84a63;
-  --chart-2: var(--pal-4);
-  --chart-3: #d99aab;
-  --term-bg: #4a2335;
-  --term-bg-2: #3d1c2c;
-  --overlay: rgba(74, 35, 53, 0.4);
-  --selection: rgba(255, 214, 220, 0.9);
+  --dot: rgba(245, 168, 154, 0.35);
+  --icon-1: #1f6b6a;
+  --icon-2: #c25a47;       /* deepened #F5A89A */
+  --icon-3: #94700c;       /* deepened #FFF2A5 */
+  --icon-4: #3f8887;
+  --chart-1: #1f6b6a;
+  --chart-2: #e07f6d;
+  --chart-3: var(--pal-4);
+  --term-bg: #173f40;
+  --term-bg-2: #113233;
+  --overlay: rgba(23, 63, 64, 0.4);
+  --selection: rgba(245, 168, 154, 0.45);
 
-  --neu-dark: #e3c9b9;
+  --neu-dark: #dfcaa3;
   --neu-light: #ffffff;
   --neu-raised: 6px 6px 12px var(--neu-dark), -6px -6px 12px var(--neu-light),
     inset 0 0 0 transparent, inset 0 0 0 transparent;
